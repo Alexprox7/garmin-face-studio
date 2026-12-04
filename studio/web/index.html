@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garmin Face Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400&family=Yantramanav:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="toolbar">
+  <div class="brand" title="Garmin Face Studio">◧ Face Studio</div>
+  <div class="grp">
+    <select id="newSel" title="Crea un progetto nuovo partendo da un modello"><option value="">＋ Nuovo…</option></select>
+    <select id="openSel" title="Apri un progetto salvato"><option value="">📂 Apri…</option></select>
+    <button id="saveBtn" title="Salva il progetto (Ctrl+S)">💾 Salva</button>
+    <details class="menu"><summary title="Altre azioni sul file">⋯</summary>
+      <div class="menuBody">
+        <button id="saveAsBtn">Salva con nome…</button>
+        <button id="importBtn">Importa un .json…</button>
+        <button id="exportBtn">Esporta come .json</button>
+      </div>
+    </details>
+  </div>
+  <div class="grp">
+    <button id="undoBtn" title="Annulla (Ctrl+Z)">↶</button>
+    <button id="redoBtn" title="Ripeti (Ctrl+Y)">↷</button>
+  </div>
+  <div class="grp">
+    <button id="zoomOut" title="Riduci">−</button><span id="zoomLbl">150%</span><button id="zoomIn" title="Ingrandisci">+</button>
+    <label class="chk" title="Griglia ogni 20 px"><input type="checkbox" id="gridChk"> Griglia</label>
+    <label class="chk" title="Allinea ai bordi e ai centri degli altri elementi mentre trascini"><input type="checkbox" id="snapChk" checked> Aggancio</label>
+    <label class="chk" title="Mostra il margine sicuro vicino agli angoli arrotondati"><input type="checkbox" id="safeChk" checked> Margini</label>
+  </div>
+  <div class="grp right">
+    <span id="lights" title="Stato degli strumenti"></span>
+    <button id="helpBtn" title="Guida rapida">❔ Guida</button>
+    <button id="codeBtn" title="Vedi il codice Monkey C generato">&lt;/&gt;</button>
+    <button id="simBtn" title="Compila e apri nel simulatore Garmin del PC">▶ Prova nel simulatore</button>
+    <button id="installBtn" class="accent" title="Compila e copia sull'orologio collegato via USB">⌚ Installa sull'orologio</button>
+  </div>
+</header>
+
+<main>
+  <aside id="left">
+    <section>
+      <h3>Dati pronti <small>(un clic)</small></h3>
+      <div id="quick"></div>
+    </section>
+    <section>
+      <h3>Elementi</h3>
+      <div id="palette"></div>
+    </section>
+    <section class="grow">
+      <h3>Livelli <small>(in alto = davanti · doppio clic = rinomina)</small></h3>
+      <div id="layers"></div>
+    </section>
+  </aside>
+
+  <div id="center">
+    <div id="scenarioBar"></div>
+    <div id="stage">
+      <div id="device"><canvas id="screen"></canvas></div>
+      <div id="dropHint">Rilascia qui una GIF per trasformarla in animazione</div>
+    </div>
+    <div id="statusLine"></div>
+  </div>
+
+  <aside id="right">
+    <nav id="tabs"></nav>
+    <div id="tabBody"></div>
+  </aside>
+</main>
+
+<footer id="console" class="min">
+  <div id="consoleHead"><b>Registro</b> <span id="lastLog" class="dim"></span> <button id="clearLog" class="small">pulisci</button> <button id="toggleLog" class="small">mostra ▴</button></div>
+  <pre id="log"></pre>
+</footer>
+
+<div id="toasts"></div>
+
+<dialog id="codeDlg">
+  <div class="dlgHead"><b>Codice Monkey C generato</b> <span id="codeTabs"></span> <button onclick="codeDlg.close()">Chiudi</button></div>
+  <pre id="codeBody"></pre>
+</dialog>
+
+<dialog id="welcomeDlg">
+  <div class="welcome">
+    <h2>Benvenuto in Face Studio</h2>
+    <p>Disegni il quadrante, decidi cosa succede in ogni situazione e lo provi qui, prima di metterlo al polso.</p>
+    <ol>
+      <li><b>Componi</b>: aggiungi dati pronti o elementi, trascinali sullo schermo.</li>
+      <li><b>Scenari</b>: “quando sono sedentario, mostra…”, “quando Claude mi cerca…”.</li>
+      <li><b>Simula</b>: muovi i cursori (passi, battito, batteria…) e guarda il quadrante cambiare.</li>
+      <li><b>Prova e installa</b>: un clic per il simulatore Garmin, uno per l'orologio collegato via USB.</li>
+    </ol>
+    <div class="welcomeBtns">
+      <button class="accent" data-start="clawd">Parti dal quadrante Clawd</button>
+      <button data-start="vuoto">Parti da un quadrante vuoto</button>
+      <button data-start="guide">Leggi prima la guida</button>
+    </div>
+  </div>
+</dialog>
+<input type="file" id="fileInput" accept=".json" hidden>
+<script src="app.js"></script>
+</body>
+</html>
